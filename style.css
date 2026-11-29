@@ -17,7 +17,7 @@ body{
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     width: 85%;
-    height: 85%;
+    height: 88%;
     min-height: 50vh;
     border-radius: 30px;        
 }
@@ -68,8 +68,15 @@ body{
     overflow: hidden;
 }
 
+
 @media (max-width: 576px) {
     #map {
         height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    #forecast {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
