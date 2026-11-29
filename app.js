@@ -1,12 +1,10 @@
-// console.log("Hi");
-
 function searchWeather(){
    let txtCity = document.getElementById("location").value;
    loardweather(txtCity);
 }
 
 function loardweather(location){
-    fetch("https://api.weatherapi.com/v1/current.json?key=***q=" + location)
+    fetch("***" + location)
     .then(res => res.json())
     .then(data => {
         console.log(data);
@@ -20,6 +18,5 @@ function loardweather(location){
 navigator.geolocation.getCurrentPosition((position) => {
     console.log(position.coords.latitude);
     console.log(position.coords.longitude);
-    loardweather(position.coords.latitude + "," +position.coords.longitude)
-  
+    loardweather(position.coords.latitude + "," +position.coords.longitude) 
 })
