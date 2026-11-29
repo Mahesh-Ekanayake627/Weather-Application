@@ -9,9 +9,10 @@ function loardweather(location){
     .then(data => {
         console.log(data);
         document.getElementById("lblDisplay").innerHTML=`
-        <img src="${data.current.condition.icon}" alt="" >
-        <h2>${data.current.condition.text}</h2>
-        `   
+        <p class="mt-3" style="font-size: 25px;"><img src="location.png" width="20px">${ data.location.name+", " +data.location.country}</p>
+        <p style="font-size: 60px;">${data.current.temp_c}℃</p>
+        <img src="${data.current.condition.icon}" alt="">
+        <h5>${data.current.condition.text}</h5> `   
     });
 }
 
