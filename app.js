@@ -7,14 +7,14 @@ let latitude;
 let longitude;
 
 function loardweather(location) {
-    fetch(`https://api.weatherapi.com/v1/forecast.json?key=***q=${location}&days=5`)
+    fetch(`https://api.weatherapi.com/v1/forecast.json?key=d04bd9b6aa634ec49769221726131123&q=${location}&days=5`)
         .then(res => res.json())
         .then(data => {
             console.log(data);
             document.getElementById("lblDisplay").innerHTML = `
         <p class="mt-3" style="font-size: 25px; text-center"><img src="location.png" width="20px">${data.location.name + ", " + data.location.country}</p>
         <p style="font-size: 60px ; class="temperature ; text-center">${data.current.temp_c}<span class="unit">℃<span></p>
-        <img src="${data.current.condition.icon}" alt="" width="85px">
+        <img src="${data.current.condition.icon}" alt="" width="73px">
         <h5>${data.current.condition.text}</h5> 
         `
 
