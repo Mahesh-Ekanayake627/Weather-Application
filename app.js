@@ -4,7 +4,7 @@ function searchWeather(){
 }
 
 function loardweather(location){
-    fetch("***" + location)
+    fetch("https://api.weatherapi.com/v1/current.json?key=d04bd9b6aa634ec497692217261311&q=" + location)
     .then(res => res.json())
     .then(data => {
         console.log(data);

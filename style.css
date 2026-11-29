@@ -1,9 +1,31 @@
 body{
-    background-image: url(vecteezy_blue-sky-with-clouds-and-sky-background_27847941.jpg);
+    background-image: url("Moonlit Lake with Palm Silhouettes.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    min-height: 100vh;
+    height: 100vh;
     margin: 0;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+.mainCenterBox{
+    background: rgba(8, 20, 55, 0.88);
+    backdrop-filter: blur(8px);
+    width: 80%;
+    height: 80%;
+    min-height: 50vh;
+    border-radius: 15px;        
+}
+.Box{
+    background: rgba(3, 15, 52, 0.88);
+    backdrop-filter: blur(8px);
+    width: 50%;
+    /* height: 40%; */
+    height: 40vh;
+    border-radius: 20px;  
+    border-width: 10px;
+    border-color: azure;
+    margin: 30px;      
 }
