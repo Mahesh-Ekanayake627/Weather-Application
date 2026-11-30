@@ -1,6 +1,9 @@
+* {
+    box-sizing: border-box;
+}
 body{
     font-family: 'Poppins', sans-serif;
-    background-image: url("Moonlit Lake with Palm Silhouettes.png");
+    background-image: url("Moonlit Lake with Palm Silhouettes.png"); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -73,6 +76,7 @@ body{
     #map {
         height: 250px;
     }
+    
 }
 
 @media (max-width: 768px) {
