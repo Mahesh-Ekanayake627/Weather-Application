@@ -8,7 +8,7 @@ let latitude;
 let longitude;
 
 function loardweather(location) {
-    fetch(`https://api.weatherapi.com/v1/forecast.json?key==${location}&days=5`)
+    fetch(`https://api.weatherapi.com/v1/forecast.json?key=&q=${location}&days=5`)
         .then(res => res.json())
         .then(data => {
             console.log(data);
