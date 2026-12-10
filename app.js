@@ -1,5 +1,5 @@
 function searchWeather() {
-    event.preventDefault();
+    // event.preventDefault();
     let txtCity = document.getElementById("location").value;
     loardweather(txtCity);
 }
@@ -8,12 +8,12 @@ let latitude;
 let longitude;
 
 function loardweather(location) {
-    fetch(`https://api.weatherapi.com/v1/forecast.json?key=&q=${location}&days=5`)
+    fetch(`https://api.weatherapi.com/v1/forecast.json?key=q=${location}&days=5`)
         .then(res => res.json())
         .then(data => {
             console.log(data);
             document.getElementById("lblDisplay").innerHTML = `
-        <p class="mt-3" style="font-size: 25px; text-center"><img src="location (1).png" width="25px">  ${data.location.name + ", " + data.location.country}</p>
+        <p class="mt-3" style="font-size: 25px; text-center"><img src="location (1).png" width="25px"> ${data.location.name + ", " + data.location.country}</p>
         <p style="font-size: 60px ; class="temperature ; text-center">${data.current.temp_c}<span class="unit">℃<span></p>
         <img src="${data.current.condition.icon}" alt="" width="73px">
         <h5>${data.current.condition.text}</h5> 
@@ -25,35 +25,24 @@ function loardweather(location) {
             let forecastHTML = "";
 
             for (let i = 0; i < data.forecast.forecastday.length; i++) {
-
                 let day = data.forecast.forecastday[i];
-
                 forecastHTML += `
         <div class="col">
 
             <div class="card h-100 text-center p-3"
                 style="background-color: rgba(6, 20, 63, 0.88); color: white;">
-
                 <h5>${day.date}</h5>
-
                 <img src="https:${day.day.condition.icon}"
                      width="60px"
                      class="mx-auto">
-
                 <p>${day.day.condition.text}</p>
-
                 <h4>${day.day.avgtemp_c}°C</h4>
-
-                
-
             </div>
 
         </div>
     `;
             }
-
             document.getElementById("forecast").innerHTML = forecastHTML;
-
             map.setView(
                 [latitude, longitude],
                 10
