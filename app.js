@@ -1,3 +1,9 @@
+document.getElementById("location").addEventListener("keydown".function(event){
+   if(event.key === "Enter"){
+        document.getElementById("mybutton").click();
+        searchWeather();
+   }     
+});
 function searchWeather() {
     // event.preventDefault();
     let txtCity = document.getElementById("location").value;
@@ -8,7 +14,7 @@ let latitude;
 let longitude;
 
 function loardweather(location) {
-    fetch(`https://api.weatherapi.com/v1/forecast.json?key=q=${location}&days=5`)
+    fetch(`https://api.weatherapi.com/v1/forecast.json?key=d04bd9b6aa634ec497692217261311&q=${location}&days=5`)
         .then(res => res.json())
         .then(data => {
             console.log(data);
