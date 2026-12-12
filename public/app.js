@@ -8,6 +8,10 @@ document.getElementById("location").addEventListener("keydown",function(event){
 function searchWeather() {
     // event.preventDefault();
     let txtCity = document.getElementById("location").value;
+    if(txtCity.trim() === ""){
+        alert("please Enter a Location");
+        return;
+    }
     loardweather(txtCity);
 }
 
@@ -15,8 +19,13 @@ let latitude;
 let longitude;
 
 function loardweather(location) {
-    fetch(`https://api.weatherapi.com/v1/forecast.json?key=d04bd9b6aa634ec497692217261311&q=${location}&days=5`)
-        .then(res => res.json())
+    fetch(`/api/weather?q=${encodeURIComponent(location)}`)
+        .then(res =>{
+            if (!res.ok) {
+                throw new Error("Location not found or API error");
+            }
+            return res.json();
+        })
         .then(data => {
             console.log(data);
             document.getElementById("lblDisplay").innerHTML = `
@@ -63,6 +72,7 @@ function loardweather(location) {
             )
                 .openPopup();
         });
+        
 }
 
 navigator.geolocation.getCurrentPosition((position) => {
