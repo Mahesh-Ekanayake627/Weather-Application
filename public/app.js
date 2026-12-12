@@ -1,9 +1,10 @@
-document.getElementById("location").addEventListener("keydown".function(event){
+document.getElementById("location").addEventListener("keydown",function(event){
    if(event.key === "Enter"){
+        event.preventDefault();
         document.getElementById("mybutton").click();
-        searchWeather();
    }     
 });
+
 function searchWeather() {
     // event.preventDefault();
     let txtCity = document.getElementById("location").value;
