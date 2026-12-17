@@ -57,7 +57,6 @@ body{
     color: #ffffff;
     letter-spacing: -2px;
 }
-
 .unit {
     font-size: 28px;
     font-weight: 400;
@@ -70,15 +69,12 @@ body{
     border-radius: 15px;
     overflow: hidden;
 }
-
-
 @media (max-width: 576px) {
     #map {
         height: 250px;
     }
     
 }
-
 @media (max-width: 768px) {
     #forecast {
         grid-template-columns: repeat(2, 1fr);
